@@ -1,145 +1,430 @@
-<section class="cart-section">
-    <div class="container py-5">
-        <div class="row">
+<section class="cart-page">
+    <div class="container cart-container">
+        <header class="cart-page-heading">
+            <div>
+                <p class="cart-eyebrow">MOBILECART</p>
+                <h1>Your cart <span>{{products.length}} products</span></h1>
+            </div>
+            <a class="continue-shopping" href="/view-products">Continue shopping <span aria-hidden="true">&rarr;</span></a>
+        </header>
+
+        {{#if products.length}}
+        <div class="row cart-layout">
             <div class="col-lg-8">
-                <div class="cart-header mb-3">
-                    <h4>My Cart ({{products.length}})</h4>
-                </div>
-                
-                <div class="cart-items-container">
+                <div class="cart-items">
                     {{#each products}}
-                    <div class="cart-item-card" id="row-{{this.product._id}}">
-                        <div class="row align-items-center">
-                            <div class="col-md-2 col-4 text-center">
-                                <img src="/public/product-images/{{this.product._id}}.jpg" alt="{{this.product.Name}}" class="img-fluid cart-img">
-                                <div class="quantity-controls mt-2">
-                                    <button class="qty-btn" onclick="changeQuantity('{{this._id}}','{{this.product._id}}','{{../user}}',-1)">-</button>
-                                    <span class="qty-val" id="{{this.product._id}}">{{this.quantity}}</span>
-                                    <button class="qty-btn" onclick="changeQuantity('{{this._id}}','{{this.product._id}}','{{../user}}',1)">+</button>
+                    <article class="cart-item" id="row-{{this.product._id}}">
+                        <div class="cart-product-image">
+                            <img src="/public/product-images/{{this.product._id}}.jpg" alt="{{this.product.Name}}">
+                        </div>
+
+                        <div class="cart-product-content">
+                            <div class="cart-product-heading">
+                                <div>
+                                    <h2>{{this.product.Name}}</h2>
+                                    <div class="product-tags">
+                                        {{#if this.product.Category}}<span>{{this.product.Category}}</span>{{/if}}
+                                        {{#if this.product.brand}}<span>{{this.product.brand}}</span>{{/if}}
+                                    </div>
                                 </div>
+                                <button class="remove-item" type="button" aria-label="Remove {{this.product.Name}} from cart" onclick="removeFromCart('{{this._id}}','{{this.product._id}}')">
+                                    <span aria-hidden="true">&times;</span> Remove
+                                </button>
                             </div>
-                            
-                            <div class="col-md-7 col-8">
-                                <h5 class="product-name">{{this.product.Name}}</h5>
-                                <p class="seller-text">Seller: RetailNet</p>
-                                <p class="price-text">₹{{this.product.Price}}</p>
+
+                            {{#if this.product.Description}}
+                            <p class="product-description">{{this.product.Description}}</p>
+                            {{/if}}
+
+                            {{#if this.product.Features}}
+                            <div class="product-features">
+                                <h3>Key features</h3>
+                                <p>{{this.product.Features}}</p>
                             </div>
-                            
-                            <div class="col-md-3 col-12 text-md-right mt-3 mt-md-0">
-                                <button class="btn-remove" onclick="removeFromCart('{{this._id}}','{{this.product._id}}')">REMOVE</button>
+                            {{/if}}
+
+                            <div class="product-meta">
+                                {{#if this.product.VideoUrl}}
+                                <a class="product-video-link" href="{{this.product.VideoUrl}}" target="_blank" rel="noopener noreferrer">
+                                    <span aria-hidden="true">&#9654;</span> Watch product video
+                                </a>
+                                {{/if}}
+                                <span class="product-stock">{{this.product.stockLabel}}</span>
+                            </div>
+
+                            <div class="cart-item-footer">
+                                <div class="quantity-control" aria-label="Quantity controls for {{this.product.Name}}">
+                                    <button type="button" aria-label="Decrease quantity" onclick="changeQuantity('{{this._id}}','{{this.product._id}}',-1)">-</button>
+                                    <span class="qty-val" id="{{this.product._id}}">{{this.quantity}}</span>
+                                    <button type="button" aria-label="Increase quantity" onclick="changeQuantity('{{this._id}}','{{this.product._id}}',1)">+</button>
+                                </div>
+                                <p class="item-price">₹{{this.product.Price}} <span>each</span></p>
                             </div>
                         </div>
-                    </div>
+                    </article>
                     {{/each}}
                 </div>
             </div>
 
-            <div class="col-lg-4">
-                <div class="price-details-card">
-                    <h6 class="price-header">PRICE DETAILS</h6>
-                    <hr>
-                    <div class="d-flex justify-content-between mb-2">
-                        <span>Price ({{products.length}} items)</span>
+            <aside class="col-lg-4">
+                <div class="order-summary">
+                    <h2>Order summary</h2>
+                    <div class="summary-row">
+                        <span>Items ({{products.length}})</span>
                         <span>₹{{totalValue}}</span>
                     </div>
-                    <div class="d-flex justify-content-between mb-2 text-success">
-                        <span>Delivery Charges</span>
-                        <span>FREE</span>
+                    <div class="summary-row delivery-row">
+                        <span>Delivery</span>
+                        <span>Free</span>
                     </div>
-                    <hr>
-                    <div class="d-flex justify-content-between total-amount-row">
-                        <h5>Total Amount</h5>
-                        <h5>₹<span id="total">{{totalValue}}</span></h5>
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <strong>₹<span id="total">{{totalValue}}</span></strong>
                     </div>
-                    <a href="/place-order" class="btn btn-orange btn-block mt-4">PLACE ORDER</a>
+                    <a href="/place-order" class="checkout-button">Proceed to checkout <span aria-hidden="true">&rarr;</span></a>
+                    <p class="secure-checkout"><span aria-hidden="true">&#128274;</span> Secure checkout</p>
                 </div>
-            </div>
+            </aside>
         </div>
+        {{else}}
+        <div class="empty-cart">
+            <div class="empty-cart-icon" aria-hidden="true">&#128722;</div>
+            <h2>Your cart is waiting</h2>
+            <p>Looks like you haven't added anything yet. Explore the collection and find something you'll love.</p>
+            <a href="/view-products" class="checkout-button">Explore products <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        {{/if}}
     </div>
 </section>
 
 <style>
-    body { background-color: #f1f3f6; font-family: Roboto, Arial, sans-serif; }
-    
-    .cart-section { margin-top: 20px; }
-    
-    /* Left Side Cards */
-    .cart-header { background: #fff; padding: 15px 25px; border-bottom: 1px solid #f0f0f0; box-shadow: 0 1px 1px 0 rgba(0,0,0,.05); }
-    
-    .cart-item-card { background: #fff; padding: 25px; border-bottom: 1px solid #f0f0f0; transition: box-shadow .2s; }
-    
-    .cart-img { max-height: 100px; object-fit: contain; }
-    
-    .product-name { font-size: 18px; font-weight: 500; margin-bottom: 5px; }
-    
-    .seller-text { color: #878787; font-size: 14px; margin-bottom: 10px; }
-    
-    .price-text { font-size: 20px; font-weight: bold; }
+    .cart-page {
+        min-height: calc(100vh - 70px);
+        padding: 48px 0 72px;
+        background: #f5f7fb;
+        color: #1d2b42;
+        font-family: Roboto, Arial, sans-serif;
+    }
 
-    /* Quantity Buttons */
-    .qty-btn { width: 28px; height: 28px; background: #fff; border: 1px solid #c2c2c2; border-radius: 50%; cursor: pointer; }
-    
-    .qty-val { margin: 0 10px; font-weight: bold; border: 1px solid #c2c2c2; padding: 3px 15px; }
+    .cart-container { max-width: 1180px; }
 
-    /* Buttons */
-    .btn-remove { background: none; border: none; font-weight: bold; font-size: 16px; color: #212121; cursor: pointer; }
-    .btn-remove:hover { color: #2874f0; }
-    
-    .btn-orange { background: #fb641b; color: white; border-radius: 2px; font-weight: bold; font-size: 16px; padding: 12px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.2); }
-    .btn-orange:hover { background: #f4511e; color: #fff; }
+    .cart-page-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 24px;
+    }
 
-    /* Right Side Summary */
-    .price-details-card { background: #fff; padding: 20px; position: sticky; top: 20px; box-shadow: 0 1px 1px 0 rgba(0,0,0,.05); }
-    
-    .price-header { color: #878787; font-weight: bold; margin-bottom: 15px; }
-    
-    .total-amount-row { border-top: 1px dashed #e0e0e0; padding-top: 20px; font-weight: bold; }
+    .cart-eyebrow {
+        margin: 0 0 5px;
+        color: #71809a;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .14em;
+    }
+
+    .cart-page-heading h1 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .cart-page-heading h1 span {
+        color: #7b8799;
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    .continue-shopping {
+        color: #2869c8;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .continue-shopping span { margin-left: 5px; }
+    .cart-items { display: grid; gap: 14px; }
+
+    .cart-item {
+        display: flex;
+        gap: 22px;
+        padding: 22px;
+        border: 1px solid #e8edf5;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 5px 18px rgba(29, 48, 82, .045);
+    }
+
+    .cart-product-image {
+        display: flex;
+        flex: 0 0 138px;
+        align-items: center;
+        justify-content: center;
+        height: 138px;
+        padding: 14px;
+        border-radius: 10px;
+        background: #f7f9fc;
+    }
+
+    .cart-product-image img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    .cart-product-content { min-width: 0; flex: 1; }
+
+    .cart-product-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .cart-product-heading h2 {
+        margin: 0 0 8px;
+        color: #1d2b42;
+        font-size: 18px;
+        font-weight: 650;
+    }
+
+    .product-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .product-tags span {
+        padding: 4px 9px;
+        border-radius: 20px;
+        color: #315d99;
+        background: #e9f1ff;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .remove-item {
+        flex: 0 0 auto;
+        padding: 2px 0;
+        border: 0;
+        color: #8792a3;
+        background: transparent;
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+    .remove-item:hover { color: #c23e48; }
+    .remove-item span { margin-right: 3px; font-size: 17px; vertical-align: -1px; }
+
+    .product-description {
+        margin: 13px 0 8px;
+        color: #687386;
+        font-size: 13px;
+        line-height: 1.55;
+    }
+
+    .product-features { margin: 12px 0; }
+
+    .product-features h3 {
+        margin: 0 0 4px;
+        color: #34445e;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .product-features p {
+        margin: 0;
+        color: #687386;
+        font-size: 12px;
+        line-height: 1.55;
+        white-space: pre-line;
+    }
+
+    .product-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    .product-video-link {
+        color: #2869c8;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .product-stock {
+        color: #71809a;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .cart-item-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 17px;
+        padding-top: 14px;
+        border-top: 1px solid #eef1f5;
+    }
+
+    .quantity-control {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .quantity-control button {
+        width: 30px;
+        height: 30px;
+        border: 1px solid #dce3ed;
+        border-radius: 50%;
+        color: #34445e;
+        background: #fff;
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .quantity-control button:hover { border-color: #2869c8; color: #2869c8; }
+    .qty-val { min-width: 18px; text-align: center; font-size: 14px; font-weight: 700; }
+
+    .item-price {
+        margin: 0;
+        color: #1d2b42;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .item-price span { color: #8792a3; font-size: 11px; font-weight: 400; }
+
+    .order-summary {
+        position: sticky;
+        top: 20px;
+        padding: 24px;
+        border: 1px solid #e8edf5;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 5px 18px rgba(29, 48, 82, .045);
+    }
+
+    .order-summary h2 { margin: 0 0 22px; font-size: 17px; font-weight: 700; }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 14px;
+        color: #687386;
+        font-size: 14px;
+    }
+
+    .delivery-row span:last-child { color: #26734d; font-weight: 600; }
+
+    .summary-total {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 1px dashed #dce3ed;
+        font-size: 15px;
+    }
+
+    .summary-total strong { color: #1d2b42; font-size: 20px; }
+
+    .checkout-button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        margin-top: 22px;
+        padding: 14px 16px;
+        border-radius: 9px;
+        color: #fff;
+        background: #2869c8;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background .15s ease;
+    }
+
+    .checkout-button:hover { color: #fff; background: #1d529e; text-decoration: none; }
+    .secure-checkout { margin: 14px 0 0; color: #8792a3; font-size: 11px; text-align: center; }
+    .secure-checkout span { margin-right: 4px; }
+
+    .empty-cart {
+        max-width: 620px;
+        margin: 42px auto 0;
+        padding: 52px 32px;
+        border: 1px solid #e8edf5;
+        border-radius: 16px;
+        background: #fff;
+        text-align: center;
+        box-shadow: 0 5px 18px rgba(29, 48, 82, .045);
+    }
+
+    .empty-cart-icon { margin-bottom: 14px; font-size: 40px; }
+    .empty-cart h2 { margin-bottom: 10px; font-size: 22px; font-weight: 700; }
+    .empty-cart p { max-width: 420px; margin: 0 auto 12px; color: #71809a; font-size: 14px; line-height: 1.6; }
+    .empty-cart .checkout-button { max-width: 220px; margin: 22px auto 0; }
+
+    @media (max-width: 767.98px) {
+        .cart-page { padding: 30px 0 48px; }
+        .cart-page-heading { align-items: flex-start; }
+        .cart-page-heading h1 { font-size: 24px; }
+        .continue-shopping { margin-top: 20px; font-size: 12px; }
+        .cart-item { gap: 14px; padding: 16px; }
+        .cart-product-image { flex-basis: 100px; height: 110px; padding: 9px; }
+        .order-summary { position: static; margin-top: 18px; }
+    }
+
+    @media (max-width: 479.98px) {
+        .cart-page-heading { display: block; }
+        .continue-shopping { display: inline-block; margin-top: 10px; }
+        .cart-item { display: block; }
+        .cart-product-image { width: 100%; height: 170px; margin-bottom: 16px; }
+        .cart-product-heading h2 { font-size: 16px; }
+        .remove-item { font-size: 0; }
+        .remove-item span { font-size: 20px; }
+        .empty-cart { margin-top: 24px; padding: 40px 22px; }
+    }
 </style>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script>
-  function changeQuantity(cartId,proId,userId,count){
-    let quantity=parseInt(document.getElementById(proId).innerHTML)
-     count=parseInt(count)
 
-        console.log("Cart ID:", cartId);
-        console.log("Product ID:", proId);
-        console.log("Count:", count);
-        console.log("Quantity:", quantity);
+<script>
+  function changeQuantity(cartId, proId, count) {
+    const quantity = parseInt(document.getElementById(proId).innerHTML, 10);
 
     $.ajax({
-      url:'/change-product-quantity',
-      data:{
-        cart:cartId,
-        product:proId,
-        user:userId,
-        count:count,
-        quantity:quantity
+      url: '/change-product-quantity',
+      data: {
+        cart: cartId,
+        product: proId,
+        count: count,
+        quantity: quantity
       },
-      method:'post',
-      success:(response)=> {
-        if(response.removeProduct){
-          alert("Product Removed from cart")
-          location.reload()
-        }else{
+      method: 'post',
+      success: (response) => {
+        if (response.removeProduct) {
+          alert('Product removed from cart');
+          location.reload();
+        } else {
           document.getElementById(proId).innerHTML = quantity + count;
           document.getElementById('total').innerHTML = response.total;
         }
-
       }
-    })
+    });
   }
-  function removeFromCart(cartId,proId){
+
+  function removeFromCart(cartId, proId) {
     $.ajax({
-      url:'/remove-from-cart',
-      data:{
-        cart:cartId,
-        product:proId
+      url: '/remove-from-cart',
+      data: {
+        cart: cartId,
+        product: proId
       },
-      method:'post',
-      success:(response)=> {
-        alert("Product Removed from cart")
-        location.reload()
+      method: 'post',
+      success: () => {
+        alert('Product removed from cart');
+        location.reload();
       }
-    })
+    });
   }
 </script>

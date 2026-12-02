@@ -1,29 +1,133 @@
-<section>
-    <div class="container mt-4">
-        <div class="row">
-            <div class=""col-md-6>
-                <h2 class="text-center">Edit Product</h2>
-                <form method="POST"  action="/admin/edit-product/{{product._id}}" enctype="multipart/form-data">
-                    <label for="">Name</label>
-                    <input type="text" name="Name" class="form-control" value="{{product.Name}}">
-                    <label for="">Category</label>
-                    <input type="text" name="Category" class="form-control" value="{{product.Category}}">
-                    <label for="">Brand</label>
-                    <input type="text" name="brand" class="form-control">
-                    <label for="">Description</label>
-                    <input type="text" name="Description" class="form-control" value="{{product.Description}}">
-                    <label for="">Price</label>
-                    <input type="number" name="Price" class="form-control" value="{{product.Price}}">
-                   
+<style>
+    .product-form-page {
+        min-height: calc(100vh - 64px);
+        padding: 40px 16px;
+        background: #f5f7fb;
+    }
 
-                     <label for="">Image</label>
-                    <img src="/public/product-images/{{product._id}}.jpg" alt="" style="width:100px;height:auto;">
-                    <input type="file" name="Image" class="form-control">
+    .product-form-card {
+        overflow: hidden;
+        border: 1px solid #e8edf5;
+        border-radius: 16px;
+        box-shadow: 0 12px 35px rgba(29, 48, 82, .08);
+    }
 
-                    <button type="submit" class="btn btn-sucess mt-4 btn-primary">Submit</button>
-                    
-                </form>
+    .product-form-heading {
+        padding: 24px 28px;
+        color: #fff;
+        background: linear-gradient(120deg, #173b73, #2869c8);
+    }
+
+    .product-form-body {
+        padding: 28px;
+    }
+
+    .product-form-body label {
+        color: #34445e;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .product-form-body .form-control {
+        min-height: 44px;
+        border-color: #dce3ed;
+        border-radius: 8px;
+    }
+
+    .product-form-body textarea.form-control {
+        min-height: 100px;
+    }
+
+    .current-product-image {
+        width: 120px;
+        height: 120px;
+        object-fit: contain;
+        background: #fff;
+    }
+
+    @media (max-width: 576px) {
+        .product-form-page { padding: 24px 12px; }
+        .product-form-body { padding: 20px; }
+        .product-form-heading { padding: 20px; }
+    }
+</style>
+
+<main class="product-form-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-7">
+                <section class="card product-form-card">
+                    <header class="product-form-heading">
+                        <div class="small text-white-50 mb-1">CATALOG MANAGEMENT</div>
+                        <h1 class="h4 mb-1">Edit product</h1>
+                        <p class="mb-0 text-white-50">Update product details and inventory information.</p>
+                    </header>
+
+                    <div class="product-form-body">
+                        {{#if productError}}
+                        <div class="alert alert-danger" role="alert">{{productError}}</div>
+                        {{/if}}
+                        <form method="POST" action="/admin/edit-product/{{product._id}}" enctype="multipart/form-data">
+                            <div class="form-group">
+                                <label for="productName">Product name</label>
+                                <input id="productName" type="text" name="Name" class="form-control" value="{{product.Name}}" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="productCategory">Category</label>
+                                    <input id="productCategory" type="text" name="Category" class="form-control" value="{{product.Category}}">
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="productBrand">Brand</label>
+                                    <input id="productBrand" type="text" name="brand" class="form-control" value="{{product.brand}}">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="productDescription">Description</label>
+                                <textarea id="productDescription" name="Description" class="form-control">{{product.Description}}</textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="productFeatures">Features</label>
+                                <textarea id="productFeatures" name="Features" class="form-control" placeholder="Enter product features, one per line">{{product.Features}}</textarea>
+                                <small class="form-text text-muted">Add the main specifications or highlights customers should know.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="productVideoUrl">Product video URL</label>
+                                <input id="productVideoUrl" type="url" name="VideoUrl" class="form-control" value="{{product.VideoUrl}}" placeholder="https://example.com/product-video">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="productPrice">Price (₹)</label>
+                                    <input id="productPrice" type="number" name="Price" class="form-control" min="0" step="1" value="{{product.Price}}" required>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="productStock">Available stock</label>
+                                    <input id="productStock" type="number" name="Stock" class="form-control" min="0" step="1" value="{{product.Stock}}" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="productImage">Product image</label>
+                                <div class="d-flex align-items-center mb-3 p-3 border rounded bg-light">
+                                    <img class="current-product-image border rounded mr-3" src="/public/product-images/{{product._id}}.jpg" alt="{{product.Name}}">
+                                    <span class="small text-muted">Choose a new image only if you want to replace the current one.</span>
+                                </div>
+                                <input id="productImage" type="file" name="Image" class="form-control-file d-block" accept="image/*">
+                            </div>
+
+                            <div class="d-flex flex-column flex-sm-row align-items-sm-center mt-4">
+                                <button type="submit" class="btn btn-primary px-4 py-2 font-weight-bold">Save changes</button>
+                                <a href="/admin/" class="btn btn-link text-muted ml-sm-3 mt-2 mt-sm-0">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </section>
             </div>
         </div>
     </div>
-</section>
+</main>

@@ -5,6 +5,13 @@ var productHelper = require('../helpers/product-helpers');
 const productHelpers = require('../helpers/product-helpers');
 const jwt = require('jsonwebtoken');
 
+const productValidationErrors = new Set([
+  'Product name is required',
+  'Price must be a non-negative whole number',
+  'Stock must be a non-negative whole number',
+  'Video URL must be a valid HTTP or HTTPS URL'
+]);
+
 // Middleware: prefer session, otherwise verify JWT. Redirects to /admin/adminLogin on failure.
 function verifyAdminLogin(req, res, next) {
   if (req.session?.adminLoggedIn) {
@@ -119,28 +126,38 @@ router.get('/logout', (req, res) => {
 });
 
 router.get('/add-product', verifyAdminLogin, function(req,res) {
-  res.render('admin/add-product');
+  res.render('admin/add-product', { admin: true });
 });
 
-router.post('/add-product', verifyAdminLogin, (req, res) => {
-  console.log(req.body);
-  console.log(req.files?.Image);
-
-  productHelper.addProduct(req.body, (id) => {
-    let image = req.files.Image;
-    var path = require('path');
-
-    var imagepath = path.join(__dirname, '../public/product-images', id + '.jpg');
-    console.log("Saving image to " + imagepath);
-    image.mv(imagepath, (err) => {
-      if (err) {
-        console.log('file upload error:', err);
-        return res.status(500).send('File upload failed');
-      }
-      console.log("image successfully saved");
-      res.render("admin/add-product");
+router.post('/add-product', verifyAdminLogin, async (req, res, next) => {
+  const image = req.files && req.files.Image;
+  if (!image) {
+    return res.status(400).render('admin/add-product', {
+      admin: true,
+      productError: 'Please choose a product image.',
+      formData: req.body
     });
-  });
+  }
+
+  try {
+    const id = await productHelper.addProduct(req.body);
+    const path = require('path');
+    const imagePath = path.join(__dirname, '../public/product-images', id + '.jpg');
+    await new Promise((resolve, reject) => {
+      image.mv(imagePath, (err) => err ? reject(err) : resolve());
+    });
+    res.redirect('/admin/');
+  } catch (err) {
+    console.error('Add product error:', err);
+    if (productValidationErrors.has(err.message)) {
+      return res.status(400).render('admin/add-product', {
+        admin: true,
+        productError: err.message,
+        formData: req.body
+      });
+    }
+    next(err);
+  }
 });
 
 router.get('/delete-product/:id', verifyAdminLogin, (req,res)=>{
@@ -158,35 +175,42 @@ router.get('/edit-product/:id', verifyAdminLogin, async(req,res)=>{
   try {
     let product=await productHelpers.getProductsDetails(req.params.id);
     console.log(product);
-    res.render('admin/edit-product',{product});
+    res.render('admin/edit-product',{admin: true, product});
   } catch (err) {
     console.error('Edit product fetch error:', err);
     res.redirect('/admin/');
   }
 });
 
-router.post('/edit-product/:id', verifyAdminLogin, (req,res)=>{
-  productHelpers.updateProduct(req.params.id,req.body).then(()=>{
-    let id=req.params.id;
-    if(req.files && req.files.Image) {
-      var image=req.files.Image;
-      var path = require('path');
-      var imagepath= path.join(__dirname,'../public/product-images', id + '.jpg');  
-
-      console.log("Saving image to " + imagepath);
-      image.mv(imagepath);
+router.post('/edit-product/:id', verifyAdminLogin, async (req,res,next)=>{
+  try {
+    await productHelpers.updateProduct(req.params.id, req.body);
+    if (req.files && req.files.Image) {
+      const path = require('path');
+      const imagePath = path.join(__dirname, '../public/product-images', req.params.id + '.jpg');
+      await new Promise((resolve, reject) => {
+        req.files.Image.mv(imagePath, (err) => err ? reject(err) : resolve());
+      });
     }
     res.redirect('/admin/');
-  }).catch(err => {
+  } catch (err) {
     console.error('Update product error:', err);
-    res.redirect('/admin/');
-  });
+    if (productValidationErrors.has(err.message)) {
+      const product = await productHelpers.getProductsDetails(req.params.id);
+      return res.status(400).render('admin/edit-product', {
+        admin: true,
+        product: { ...product, ...req.body, _id: product._id },
+        productError: err.message
+      });
+    }
+    next(err);
+  }
 });
 
 router.get('/all-users', verifyAdminLogin, async (req, res) => {
   try {
     let users = await adminHelper.getAllUsers();
-    res.render('admin/all-users', { users });
+    res.render('admin/all-users', { admin: true, users });
   } catch (error) {
     console.log("Error fetching users:", error);
     res.redirect('/admin/');
@@ -196,7 +220,7 @@ router.get('/all-users', verifyAdminLogin, async (req, res) => {
 router.get('/all-orders', verifyAdminLogin, async (req, res) => {
   try {
     let orders = await adminHelper.getAllOrders();
-    res.render('admin/all-orders', { orders });
+    res.render('admin/all-orders', { admin: true, orders });
   } catch (error) {
     console.log("Error fetching orders:", error);
     res.redirect('/admin/');

@@ -1,151 +1,226 @@
 <head>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
- <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Font Awesome -->
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-  />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <style>
-    body { padding-bottom:70px; background-color: #f1f3f6; font-family: Roboto, Arial, sans-serif; }
-    
-    
-    .search-header {
-        background-color: #2874f0;
-        padding-top:20px;
-        padding-bottom:10px;
-        top:10;
-        z-index: 1000;
-        box-shadow: 0 2px 4px 0 rgba(0,0,0,.08);
+    body {
+        padding-bottom: 70px;
+        background: #f5f7fb;
+        font-family: Roboto, Arial, sans-serif;
     }
+
+    .search-header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        padding: 18px 0;
+        background: linear-gradient(110deg, #173b73, #2869c8);
+        box-shadow: 0 4px 16px rgba(14, 43, 82, .18);
+    }
+
     .search-input {
-        border: none;
-        border-radius: 2px 0 0 2px;
-        padding: 10px 16px;
-        font-size: 14px;
         width: 100%;
+        border: 0;
+        border-radius: 9px 0 0 9px;
+        padding: 12px 16px;
+        font-size: 14px;
         outline: none;
     }
+
     .search-btn {
-        background-color: #fff;
-        border: none;
-        border-radius: 0 2px 2px 0;
-        color: #2874f0;
-        padding: 0 20px;
+        border: 0;
+        border-radius: 9px 0 0 9px;
+        padding: 0 17px;
+        color: #2869c8;
+        background: #fff;
+    }
+
+    .search-input {
+        border-radius: 0 9px 9px 0;
+    }
+
+    .store-heading {
+        color: #1d2b42;
     }
 
     .fk-grid {
         display: flex;
         flex-wrap: wrap;
-        flex-direction: row-reverse;
-        justify-content: flex-end;
-        background: #fff;
-        border: 1px solid #e0e0e0;
+        background: transparent;
+        gap: 16px 0;
     }
 
     .product-box {
-        border: 0.5px solid #f0f0f0;
-        transition: all 0.2s ease-in-out;
-        background: #fff;
+        padding: 0 8px;
     }
-    .product-box:hover {
-        box-shadow: 0 3px 16px 0 rgba(0,0,0,.11);
-        z-index: 1;
-        transform: scale(1.01);
+
+    .product-card {
+        height: 100%;
+        overflow: hidden;
+        border: 1px solid #e8edf5;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 5px 18px rgba(29, 48, 82, .045);
+        transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(29, 48, 82, .12);
     }
 
     .img-container {
-        height: 200px;
+        height: 210px;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 15px;
+        margin: 12px 12px 0;
+        padding: 18px;
+        border-radius: 10px;
+        background: #f8faff;
     }
+
     .img-container img {
-        max-height: 100%;
         max-width: 100%;
+        max-height: 100%;
         object-fit: contain;
     }
 
     .fk-title {
-        font-size: 14px;
-        font-weight: 500;
-        color: #212121;
-        margin-bottom: 5px;
-        height: 38px;
-        overflow: hidden;
         display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-    }
-    .fk-price { font-size: 18px; font-weight: 600; color: #212121; }
-    .fk-btn {
-        background: #ff9f00;
-        color: #fff;
-        border: none;
+        height: 42px;
+        overflow: hidden;
+        margin-bottom: 7px;
+        color: #1d2b42;
+        font-size: 15px;
         font-weight: 600;
-        border-radius: 2px;
-        padding: 10px;
-        font-size: 13px;
+        line-height: 1.4;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    .product-card .badge-light {
+        padding: 5px 8px;
+        color: #315d99;
+        background: #e9f1ff;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .product-description {
+        display: -webkit-box;
+        overflow: hidden;
+        color: #7b8799;
+        font-size: 12px;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    .fk-price {
+        color: #172941;
+        font-size: 19px;
+        font-weight: 700;
+    }
+
+    .stock-label {
+        color: #26734d;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .stock-label.out-of-stock {
+        color: #b54747;
+    }
+
+    .stock-label.not-listed {
+        color: #7b8799;
+    }
+
+    .fk-btn {
+        border: 0;
+        border-radius: 8px;
+        padding: 11px;
+        color: #fff;
+        background: #2869c8;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .04em;
         text-transform: uppercase;
+        transition: background .15s ease;
+    }
+
+    .fk-btn:hover {
+        color: #fff;
+        background: #1d529e;
+    }
+
+    @media (max-width: 575px) {
+        .img-container { height: 160px; }
+        .product-box { padding: 0 5px; }
+        .fk-grid { row-gap: 10px; }
     }
 </style>
 
 <div class="search-header">
-    <div class="container d-flex justify-content-center">
-        <div class="d-flex mx-auto-10 w-75 ">
-             <button class="search-btn"><i class="fas fa-search"></i></button>
-            <input type="text" id="searchInput" class="search-input" placeholder="Search for products, brands and more">
+    <div class="container">
+        <div class="d-flex mx-auto w-100" style="max-width: 760px;">
+            <button class="search-btn" aria-label="Search"><i class="fas fa-search"></i></button>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search products, brands and more">
         </div>
     </div>
 </div>
 
-<section class="py-4">
-        <div class="container">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="mb-0 font-weight-bold" style="color: #212121;">Store Products</h5>
+<section class="py-4 py-md-5">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+            <div class="mb-2 mb-sm-0">
+                <div class="small text-muted mb-1">MOBILECART COLLECTION</div>
+                <h1 class="h4 store-heading mb-0 font-weight-bold">Explore products</h1>
+            </div>
             <div>
-                <a href="/view-products" class="btn btn-sm text-muted mr-2">Clear All</a>
-                <button class="btn btn-white border px-4 font-weight-bold btn-sm" data-toggle="modal" data-target="#filterModal" style="background: #fff; border-radius: 2px;">
-                    <i class="fas fa-filter mr-2 text-primary"></i>SORT & FILTER
+                <a href="/view-products" class="btn btn-sm text-muted mr-2">Clear filters</a>
+                <button class="btn btn-white border px-3 font-weight-bold btn-sm" data-toggle="modal" data-target="#filterModal" style="background: #fff; border-radius: 8px;">
+                    <i class="fas fa-filter mr-2 text-primary"></i>Sort &amp; filter
                 </button>
             </div>
         </div>
 
-        <div class="row no-gutters fk-grid">
+        <div class="row fk-grid">
             {{#if products.length}}
                 {{#each products}}
                 <div class="col-xl-3 col-lg-4 col-md-6 col-6 product-box">
-                    <div class="p-3 d-flex flex-column h-100">
+                    <article class="product-card d-flex flex-column">
                         <div class="img-container">
                             <img src="/public/product-images/{{this._id}}.jpg" alt="{{this.Name}}">
                         </div>
-                        
-                        <div class="mt-2 flex-grow-1">
-                            <h2 class="fk-title">{{this.Name}}</h2>
-                            <div class="mb-2">
-                                <span class="badge badge-success" style="font-size: 11px;">4.2 ★</span>
-                                <img src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/fa_62673a.png" style="height: 15px; margin-left: 6px;" alt="Assured">
+
+                        <div class="p-3 d-flex flex-column flex-grow-1">
+                            <div class="d-flex flex-wrap align-items-center mb-2">
+                                {{#if this.Category}}<span class="badge badge-light mr-1">{{this.Category}}</span>{{/if}}
+                                {{#if this.brand}}<span class="small text-muted">{{this.brand}}</span>{{/if}}
                             </div>
-                            <div class="d-flex align-items-center">
-                                <span class="fk-price">₹{{this.Price}}</span>
-                                <small class="text-success ml-2 font-weight-bold">Free delivery</small>
+                            <h2 class="fk-title">{{this.Name}}</h2>
+                            <p class="product-description mb-3">{{this.Description}}</p>
+
+                            <div class="mt-auto">
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <span class="fk-price">₹{{this.Price}}</span>
+                                    <span class="stock-label {{this.stockClass}}">{{this.stockLabel}}</span>
+                                </div>
+                                <button onclick="addToCart('{{this._id}}')" class="btn fk-btn btn-block w-100">
+                                    Add to cart
+                                </button>
                             </div>
                         </div>
-
-                        <button onclick="addToCart('{{this._id}}')" class="btn fk-btn btn-block mt-3">
-                            Add To Cart
-                        </button>
-                    </div>
+                    </article>
                 </div>
                 {{/each}}
             {{else}}
-                <div class="col-12 text-center py-5 bg-white border">
-                    <img src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/error-no-search-results_2353c5.png" style="width: 200px;">
-                    <h4 class="mt-4">No results found!</h4>
+                <div class="col-12 text-center py-5 bg-white border rounded">
+                    <img src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/error-no-search-results_2353c5.png" style="width: 180px;" alt="">
+                    <h2 class="h5 mt-4">No products found</h2>
+                    <p class="text-muted mb-0">Try changing your filters to see more products.</p>
                 </div>
             {{/if}}
         </div>
@@ -155,25 +230,25 @@
 <div class="modal fade" id="filterModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
         <form id="filterForm" method="GET" action="/view-products" class="w-100">
-            <div class="modal-content" style="border-radius: 2px;">
+            <div class="modal-content" style="border-radius: 10px;">
                 <div class="modal-header">
-                    <h6 class="modal-title font-weight-bold">FILTERS</h6>
+                    <h6 class="modal-title font-weight-bold">Filters</h6>
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                 </div>
                 <div class="modal-body p-4">
                     <div class="form-group">
-                        <label class="small font-weight-bold text-muted">BRAND</label>
+                        <label class="small font-weight-bold text-muted">Brand</label>
                         <select class="form-control" name="brand" id="brandSelect">
-                            <option value="">All Brands</option>
+                            <option value="">All brands</option>
                             {{#each brands}}
                             <option value="{{this}}">{{this}}</option>
                             {{/each}}
                         </select>
                     </div>
                     <div class="form-group">
-                        <label class="small font-weight-bold text-muted">PRICE RANGE</label>
+                        <label class="small font-weight-bold text-muted">Price range</label>
                         <select class="form-control" name="price" id="priceSelect">
-                          <option value="">All Prices</option>
+                            <option value="">All prices</option>
                             <option value="0-10000">Under ₹10,000</option>
                             <option value="10001-30000">₹10,001 - ₹30,000</option>
                             <option value="30001-50000">₹30,001 - ₹50,000</option>
@@ -182,7 +257,7 @@
                     </div>
                 </div>
                 <div class="modal-footer border-0">
-                    <button type="submit" class="btn btn-primary btn-block py-2" style="background: #2874f0; border-radius: 2px;">APPLY</button>
+                    <button type="submit" class="btn btn-primary btn-block py-2" style="background: #2869c8; border-radius: 8px;">Apply filters</button>
                 </div>
             </div>
         </form>
@@ -190,7 +265,6 @@
 </div>
 
 <script>
-    
     document.getElementById('searchInput').addEventListener('keyup', function() {
         let filter = this.value.toUpperCase();
         let products = document.querySelectorAll('.product-box');
@@ -212,17 +286,4 @@
         if (urlParams.get('price')) document.getElementById('priceSelect').value = urlParams.get('price');
     });
 
-    // 3. Add to Cart Feedback
-    function addToCart(productId) {
-        // Here you would put your existing AJAX addToCart(productId) logic
-        const btn = event.target;
-        btn.innerHTML = "ADDED TO CART";
-        btn.style.backgroundColor = "#388e3c";
-        
-        setTimeout(() => {
-            btn.innerHTML = "ADD TO CART";
-            btn.style.backgroundColor = "#ff9f00";
-        }, 1500);
-    }
 </script>
-

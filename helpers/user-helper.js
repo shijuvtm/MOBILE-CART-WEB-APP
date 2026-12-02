@@ -210,6 +210,16 @@ verifyAndResetPassword: (details) => {
           .toArray();
           
        
+        cartItems.forEach((cartItem) => {
+          if (cartItem.product) {
+            const stock = cartItem.product.Stock;
+            cartItem.product.stockLabel = stock === undefined
+              ? 'Not listed'
+              : stock > 0
+                ? `${stock} in stock`
+                : 'Out of stock';
+          }
+        });
         resolve(cartItems);
        
     });

@@ -1,33 +1,63 @@
+<style>
+    .admin-navbar {
+        min-height: 68px;
+        background: #173b73;
+        box-shadow: 0 3px 14px rgba(13, 37, 69, .18);
+    }
+
+    .admin-navbar .navbar-brand {
+        color: #fff;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: .2px;
+    }
+
+    .admin-navbar .nav-link {
+        color: rgba(255, 255, 255, .76);
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .admin-navbar .nav-link:hover,
+    .admin-navbar .nav-link.active {
+        color: #fff;
+    }
+
+    .admin-navbar .btn-add-product {
+        color: #173b73;
+        background: #fff;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+</style>
+
 <header>
-        <nav class="navbar navbar-expand-lg navbar-light bg-light">
-            <a class="navbar-brand" href="#">Admin Panel</a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarTogglerDemo02"
-                aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+    <nav class="navbar navbar-expand-lg navbar-dark admin-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="/admin/">MobileCart <span class="font-weight-normal">Admin</span></a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#adminNavigation"
+                aria-controls="adminNavigation" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
-                <ul class="navbar-nav mr-auto mt-2 mt-lg-0">
-                    <li class="nav-item active">
-                        <a class="nav-link" href="/admin/products">All Products <span class="sr-only">(current)</span></a>
+            <div class="collapse navbar-collapse" id="adminNavigation">
+                <ul class="navbar-nav mr-auto ml-lg-4">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/">Products</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/admin/all-orders">All Orders</a>
+                        <a class="nav-link" href="/admin/all-orders">Orders</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/admin/all-users">All Users</a>
+                        <a class="nav-link" href="/admin/all-users">Customers</a>
                     </li>
-                   
                 </ul>
-                <form class="form-inline my-2 my-lg-0">
-                 <div>
-                    <input class="form-control mr-sm-2" type="search" placeholder="Search">
-                    <button class="btn btn-outline-success my-2 my-sm-0 " type="submit">Search</button>
-                 </div>
-                 <div style="padding-bottom: 10px; margin-left:auto">                    
-                 <button class="btn btn-danger my-2 my-sm-0 justify-content-end"><a href="\admin\logout" class="text-white">Logout</a></button>
+                <div class="d-flex flex-column flex-lg-row align-items-lg-center">
+                    <a class="btn btn-add-product px-3 mr-lg-3 mb-2 mb-lg-0" href="/admin/add-product">+ Add product</a>
+                    <a class="nav-link px-0" href="/admin/logout">Log out</a>
                 </div>
-</form>
             </div>
-        </nav>
-    </header>
+        </div>
+    </nav>
+</header>
